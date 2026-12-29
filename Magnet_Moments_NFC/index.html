@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnet Moments NFC · MenQuadfi</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main aria-live="polite"></main>
+<dialog id="settings" aria-labelledby="setupTitle">
+  <div class="row"><h2 id="setupTitle">NFC tile setup</h2><button id="close" aria-label="Close setup">×</button></div>
+  <p id="readerMode"></p>
+  <p>Select a tile, then scan its sticker once. Use a different sticker for each tile and player. Scan without a selection to check a saved tile.</p>
+  <div class="boards"></div>
+  <output id="message" role="status"></output>
+  <div class="row tools">
+    <button id="remove" disabled>Unpair tile</button>
+    <button id="backup">Export setup</button>
+    <button id="restore">Import setup</button>
+    <input type="file" accept=".json" hidden id="file">
+    <button class="go" id="save">Save setup</button>
+  </div>
+</dialog>
+<script src="game.js"></script>
+<script src="station.js"></script>
+</body>
+</html>

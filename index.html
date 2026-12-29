@@ -8,11 +8,12 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;display:grid;place-items:center;min-height:100svh;background:linear-gradient(215deg,#0e5388,#052044 58%,#02102f);color:white;font-family:Arial,sans-serif}
-main{width:min(890px,88%);text-align:center;padding:40px 0}
+main{width:min(1100px,92%);text-align:center;padding:40px 0}
 p{color:#79edff;font-weight:bold;text-transform:uppercase;letter-spacing:.15em;font-size:14px}
 h1{font-size:clamp(34px,6vw,66px);letter-spacing:-.04em;margin:.3em 0 1em;text-wrap:balance}
-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px}
-a{display:grid;justify-items:center;gap:24px;padding:44px 20px;color:white;background:#0c3361;border:1px solid #4275a6;border-radius:24px;text-decoration:none;font-size:clamp(22px,3vw,30px);font-weight:bold}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+a{display:grid;justify-items:center;gap:24px;padding:44px 12px;color:white;background:#0c3361;border:1px solid #4275a6;border-radius:24px;text-decoration:none;font-size:clamp(18px,2.22vw,26px);font-weight:bold}
+@media(max-width:780px){nav{grid-template-columns:1fr;max-width:460px;margin:auto;gap:12px}nav a{display:flex;align-items:center;padding:22px;font-size:clamp(17px,4.6vw,22px);gap:18px}nav svg{width:48px;flex:none}}
 a:hover,a:focus-visible{background:#13487e;outline:2px solid #71eaff}
 svg{width:82px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:2.5}
 </style>
@@ -22,5 +23,6 @@ svg{width:82px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-lineca
 <h1>Employee Awareness Day</h1>
 <nav aria-label="Experiences">
 <a href="Magnet_Moments/index.html"><svg aria-hidden="true" viewBox="0 0 64 64"><path transform="rotate(30 32 32)" d="M12 9h14v27a6 6 0 0 0 12 0V9h14v27a20 20 0 0 1-40 0ZM12 21h14m12 0h14"/></svg>Magnet Moments</a>
+<a href="Magnet_Moments_NFC/index.html"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M6 15h10v22a6 6 0 0 0 12 0V15h10v22a16 16 0 0 1-32 0ZM6 25h10m12 0h10M44 24q7 8 0 16M49 19q11 13 0 26M54 14q15 18 0 36"/></svg>Magnet Moments NFC</a>
 <a href="Tap_and_Win/index.html"><svg aria-hidden="true" viewBox="0 -2 42 42" style="stroke-width:2"><rect x="3" y="11" width="15" height="23" rx="3"/><path d="M9 30h3M22 11q5 5 0 10M26 7q9 9 0 18M30 3q13 13 0 26"/></svg>Tap &amp; Win</a>
 </nav></main></body></html>

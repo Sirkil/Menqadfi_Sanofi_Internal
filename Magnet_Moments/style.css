@@ -24,6 +24,14 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(10px)}dialog p{margin:16p
 .lens{position:relative;aspect-ratio:16/9;background:#0009;overflow:hidden;border-radius:8px}video{width:100%;height:100%;object-fit:contain}.guide{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);outline:2px solid var(--ice);box-shadow:0 0 0 500px #010a2188;pointer-events:none}
 label{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:14px}input{accent-color:var(--ice)}input[type=range]{width:55%}output{display:block;margin-top:8px;color:var(--ice)}
 @media(orientation:portrait){h1{font-size:clamp(29px,8.6vw,94px)}}
-@media(max-width:630px){#cameras{grid-template-columns:1fr}dialog{padding:16px}}
+@media(max-width:630px){dialog{padding:16px}dialog button,dialog a{font-size:14px;padding:10px}label{flex-wrap:wrap}input[type=range]{width:100%}dialog .go{padding:11px 14px}}
+@media(max-width:440px){#cameras{grid-template-columns:1fr}dialog footer button{flex:1 1 40%}}
 @media(prefers-reduced-motion:no-preference){main h1{animation:rise .3s ease-out}@keyframes rise{from{opacity:.1;transform:translateY(8px)}}}
 #reader{max-width:380px}.detection{position:absolute;border:2px solid;border-radius:3px}.detection span{position:absolute;left:-2px;top:-19px;background:#061c42;color:#fff;font:600 11px/17px Arial;padding:0 4px;white-space:nowrap}
+[hidden]{display:none!important}video{display:block}#message{min-height:1.5em}#status{font-size:clamp(16px,2.5svh,32px)}
+dialog .top,dialog footer{position:sticky;z-index:2;background:#061c42}
+dialog .top{top:0;padding-bottom:6px}dialog footer{bottom:0;padding:8px 0}
+dialog #message{margin:0 0 8px}dialog .actions{gap:8px}
+#cameras{margin:14px 0 6px}
+@media(max-height:800px){dialog{padding:12px 20px}dialog p{font-size:14px;margin:7px 0}dialog h2{font-size:21px}dialog button,dialog a{padding:8px 12px}#cameras{margin:8px 0}label{margin-top:4px}.lens{max-height:29svh;margin:auto}}
+@media(max-height:520px){dialog footer,dialog .top{position:static}}

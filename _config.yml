@@ -1,5 +1,6 @@
 exclude:
   - qa
+  - R20C_Station
   - Figma
   - tmp
   - Event setup.md

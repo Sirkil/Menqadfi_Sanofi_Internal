@@ -12,10 +12,12 @@
 <div class="top"><h2>Board cameras</h2><button id="close" aria-label="Close">×</button></div>
 <label>Recognition <select id="reader"><option value="shape">Shape detection · icons and letters</option><option value="code">Original coded magnets</option></select></label>
 <p id="instructions">Use the navy shape magnets on a white board. Keep them upright, inside the guide and 1 cm apart. Test each side, then clear both.</p>
-<div class="actions"><button id="find">Find cameras</button><a id="print" href="print.html" target="_blank" rel="noopener">Print magnet sets ↗</a></div>
+<div class="actions"><button id="find">Find cameras</button><button id="cancelPreview" hidden>Cancel</button><a id="print" href="print.html" target="_blank" rel="noopener">Print magnet sets ↗</a></div>
 <div id="cameras"></div>
-<p id="message" role="status"></p>
-<div class="actions"><button id="full">Full screen</button><button id="try">Use demo</button><button id="connect">Preview both</button><button id="live" class="go" disabled>Use cameras</button></div>
+<footer>
+ <p id="message" role="status"></p>
+ <div class="actions"><button id="full">Full screen</button><button id="try">Use demo</button><button id="connect">Preview both</button><button id="live" class="go" disabled>Use cameras</button></div>
+</footer>
 </dialog>
 
 <script src="vendor/cv.js"></script><script src="vendor/aruco.js"></script>
