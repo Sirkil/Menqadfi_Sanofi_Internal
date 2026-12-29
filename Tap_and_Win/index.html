@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#041535"><link rel="icon" href="data:,"><title>Tap &amp; Win · MenQuadfi</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#03102b}
+body{margin:0;font:16px/1.45 "Century Gothic","Avenir Next",Arial,sans-serif;color:#f5fbff;min-height:100svh;background:#041535}
+button,input,a{font:inherit;color:inherit}a{text-decoration:none}button,a{cursor:pointer;-webkit-tap-highlight-color:transparent}button{border:0}button:disabled{cursor:default;opacity:.45}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffdc88;outline-offset:4px}
+:root{--ice:#72efff;--soft:#afccee;--edge:#89cfff42}
+#app{max-width:1020px;margin:auto;padding:0 5vw 36px}header,footer,.logo,.number,.tools{display:flex;align-items:center}header,footer{justify-content:space-between;gap:10px}header{padding:clamp(18px,4svh,36px) 0 16px;position:relative;z-index:2}
+.logo,.number{font:bold 14px Arial;color:var(--ice)}.number{font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.logo{gap:.5em;white-space:nowrap}.logo svg{width:2em;height:auto;flex:none;color:white}
+.trip .logo{font:inherit;color:inherit}
+h1,p{margin:0;text-wrap:balance}h1{line-height:1.1;letter-spacing:-.035em;font-family:"Avenir Next",Arial,sans-serif}h1{font-size:clamp(38px,8vw,64px);margin:25px 0 12px}p{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,43%),1fr));gap:12px;margin-top:20px}
+.grid a,.panel{border:1px solid var(--edge);border-radius:18px;background:#0b2b55}
+.grid a{position:relative;text-align:center;padding:14px 4px;font-weight:bold}.grid a small{position:absolute;left:12px;top:10px;color:var(--soft);font-size:11px}.grid svg{display:block;width:50%;margin:5px auto;color:white;aspect-ratio:1}.grid a:hover{border-color:var(--ice);background-color:#0a3870}
+footer{color:#89aacd;font:12px Arial;padding:20px 0 max(24px,env(safe-area-inset-bottom));border-top:1px solid #679dcc29;margin-top:12px}footer strong{font-weight:500;font-size:21px;color:white;letter-spacing:-.055em}
+.panel{padding:20px;margin:20px 0}input,select{width:100%;padding:14px;border-radius:10px;background:#031434;border:1px solid var(--edge);font:inherit;color:white;margin:8px 0 16px}label{color:var(--soft);font-size:14px}.tools{gap:10px;flex-wrap:wrap;margin:16px 0}.tools>*{padding:12px 16px;border-radius:10px;background:#175290;font-weight:bold}.tools .bright{background:var(--ice);color:#041634}
+output{display:block;overflow-wrap:anywhere;color:var(--ice)}#status{margin:10px 0}small{color:var(--soft)}.link{background:none;color:var(--ice);font-size:14px;padding:8px}
+/* Keep the logo, illustration, message and actions aligned across all four screens. */
+body:has(.trip){background:#03122e;font-family:"Avenir Next",Arial,sans-serif}
+#app.trip{
+ --aqua:#71eaff;--height:100svh;
+ width:100%;max-width:540px;min-height:var(--height);text-align:center;
+ background:linear-gradient(215deg,#0e5388 0%,#0b3764 32%,#052044 63%,#02102f 95%);
+ padding:0 5.6%;display:grid;grid-template-rows:calc(var(--height)*.146) auto;
+}
+.trip header{justify-content:center;padding:0;font:bold clamp(13px,1.98svh,18px) Arial;color:var(--aqua)}
+.trip main{display:grid;grid-template-rows:calc(var(--height)*.24) minmax(calc(var(--height)*.35),auto) 1fr}
+.trip .sight{align-self:center;justify-self:center;display:block;width:min(34vw,19svh,162px);aspect-ratio:1;height:auto;color:white}
+.message{padding-top:calc(var(--height)*.038);padding-bottom:14px;display:flex;flex-direction:column;align-items:center}
+.trip h1{font:bold clamp(24px,min(8.1vw,4.4svh),38px)/1.1 Arial;letter-spacing:-.024em;margin:0;color:white}
+.trip p{white-space:pre-line;color:#d0e5f5;line-height:1.45;font-size:clamp(16px,min(5.35vw,2.84svh),24px);margin:calc(var(--height)*.045) auto 0;max-width:27em}
+.trip .long h1{font-size:clamp(21px,min(7vw,3.7svh),32px)}
+.trip .long p{font-size:clamp(15px,min(4.8vw,2.5svh),21px);margin-top:calc(var(--height)*.027)}
+.buttons{display:flex;flex-direction:column;gap:calc(var(--height)*.019);padding-bottom:max(4.5svh,env(safe-area-inset-bottom))}
+.buttons button{width:100%;min-height:clamp(46px,calc(var(--height)*.078),72px);padding:10px 16px;background:var(--aqua);color:#031632;border-radius:999px;font:bold clamp(16px,min(5vw,2.55svh),22px)/1.2 Arial}
+.buttons:has(button + button){display:grid;grid-auto-rows:1fr;align-self:start}
+.buttons button:active{transform:scale(.98)}
+.trip dialog{background:#09294d;color:white;width:min(88%,420px);padding:30px 24px;border:1px solid #5882ab;border-radius:24px}
+.trip dialog::backdrop{background:#0009}
+.trip dialog p{margin:0 0 24px;font-size:19px}
+.trip dialog .buttons{padding:0}
+@media(min-width:540px){#app.trip{padding:0 30px}}
+@media(min-width:600px) and (min-height:650px){
+ body:has(.trip){display:grid;place-items:center}
+ #app.trip{--height:min(95svh,960px);width:min(500px,50svh);padding:0 min(28px,2.8svh);border-radius:32px;border:2px solid #6685b2}
+}
+@media(max-height:620px){.trip p{margin-top:14px}.message{padding-top:14px}.buttons button{font-size:15px;padding:8px 14px}}
+@media(orientation:landscape) and (max-height:540px){
+ #app.trip{max-width:none;grid-template-rows:13svh auto}
+ .trip main{grid-template-columns:32% 68%;grid-template-rows:auto 1fr}
+ .trip .sight{grid-row:span 2;width:min(65%,39svh)}
+ .message{justify-content:center;min-height:43svh;padding:10px 0}
+ .trip p,.trip .long p{margin-top:10px;font-size:15px}
+ .buttons{padding-bottom:10px}
+}
+@media(prefers-reduced-motion:no-preference){.trip main{animation:appear .22s ease-out}@keyframes appear{from{opacity:.15}}}
+</style></head>
+<body><div id="app"></div><script>
+/* Order matches the 27 numbered points on the printed map. The first answer
+   in each record is correct. */
+const cities=[
+["Anchorage", "United States", "Before a hiking trip near Anchorage, what should you tell your clinician?", "Where you plan to hike", "Your luggage colour", "Your activities and itinerary help a clinician tailor travel advice.", "Ready for a hike?"],
+["Vancouver", "Canada", "You’re sailing from Vancouver. Which stops should your travel clinic know about?", "Every port on the route", "Only the departure port", "Share the full route so your clinician can review every destination.", "Setting sail from Vancouver?"],
+["Los Angeles", "United States", "What should you bring to a travel health visit before flying to Los Angeles?", "Your vaccination record", "Your boarding group number", "A vaccination record helps your clinician see which doses you have already received.", "Flying to Los Angeles?"],
+["Mexico City", "Mexico", "Before you travel to Mexico City, who can check whether your routine vaccines are up to date?", "A healthcare professional", "A hotel concierge", "A healthcare professional can review both routine and travel vaccinations.", "Planning a trip to Mexico City?"],
+["New York", "United States", "You’ve booked a trip to New York. When is a good time to start planning your travel health visit?", "As soon as you know your dates", "After you land", "Planning early gives you time to discuss vaccines and other preparations.", "Your flights are booked."],
+["Havana", "Cuba", "For your trip to Havana, where can you check current travel health guidance?", "An official travel health website", "An old holiday brochure", "Use current public health guidance and discuss your plans with a clinician.", "Heading to Havana?"],
+["Lima", "Peru", "After Lima you’re visiting the countryside. What should you share at your travel health visit?", "Both parts of the trip", "Just the international flight", "Health advice can vary between city and rural destinations.", "Exploring Peru?"],
+["Santiago", "Chile", "Your Santiago trip now includes a mountain trek. Who can help you review the new health risks?", "A travel health specialist", "The luggage counter staff", "Tell your travel health specialist when your plans change.", "Ready for a mountain trek?"],
+["São Paulo", "Brazil", "You’re staying in São Paulo for three months. Which detail matters for travel health advice?", "The length of your stay", "Your airline loyalty tier", "The length of your visit helps a clinician assess your travel plans.", "Staying for three months?"],
+["Buenos Aires", "Argentina", "Before a family trip to Buenos Aires, whose vaccination history should be reviewed?", "Each traveller’s", "Only the person booking", "Each traveller has their own vaccination history and health needs.", "Travelling with family?"],
+["Paris", "France", "Who can review your vaccination history?", "A clinician", "A travel agent", "Ask about your travel plans\nand vaccination history.", "Your bags are packed."],
+["Dakar", "Senegal", "You’re preparing for Dakar. Where can you check health advice specific to your destination?", "A public health travel guide", "A restaurant review", "Check official guidance for your destination before your trip.", "Planning a trip to Dakar?"],
+["Lagos", "Nigeria", "You’re leaving for Lagos soon. Is it still worth asking a clinician about travel health?", "Yes, even at short notice", "No, skip the discussion", "A clinician can still discuss useful steps before a last-minute trip.", "Leaving for Lagos soon?"],
+["Cape Town", "South Africa", "You’re adding a wildlife excursion to your Cape Town itinerary. Should you mention it at your travel clinic?", "Yes, activities matter", "No, only flights matter", "Excursions can change the advice you need for your trip.", "Ready for a wildlife tour?"],
+["Nairobi", "Kenya", "Which information helps a clinician plan a vaccination review for your Nairobi trip?", "Your previous vaccine doses", "Your hotel room number", "Bring your vaccination history, including dates if available.", "Flying to Nairobi?"],
+["Cairo", "Egypt", "Before visiting Cairo, which vaccines should you ask your clinician to check?", "Routine and travel vaccines", "Only those you remember", "Discuss your routine vaccinations as well as any destination-specific needs.", "Planning a visit to Cairo?"],
+["Istanbul", "Türkiye", "You have a stopover in Istanbul and a second destination. Which itinerary should you show your clinician?", "The complete itinerary", "Only the final leg", "Include stopovers when discussing your route with a travel health professional.", "Stopping over in Istanbul?"],
+["Dubai", "United Arab Emirates", "You travel to Dubai every year. Should you check current travel health guidance again?", "Yes, guidance can change", "No, last year’s advice is enough", "Check the latest advice before each trip.", "Heading back to Dubai?"],
+["Delhi", "India", "Who can advise you about vaccination needs for a work trip to Delhi?", "A travel medicine clinician", "The conference organiser", "A clinician can consider your health history alongside your work itinerary.", "Travelling for work?"],
+["Bangkok", "Thailand", "You’ve booked a trip to Bangkok. Which document helps confirm when you last had a vaccine?", "An immunisation record", "An airline ticket", "Your immunisation record can show which vaccines you received and when.", "Your bags are packed."],
+["Singapore", "Singapore", "You’re travelling to Singapore with a child. Should their vaccination record be checked separately?", "Yes, review each record", "No, use the adult’s record", "A clinician can review the child’s own vaccines and travel plans.", "Travelling with a child?"],
+["Tokyo", "Japan", "You’re visiting Tokyo during a longer trip. What can help a clinician tailor your travel advice?", "Dates and planned activities", "Your frequent flyer points", "Share when you will be travelling and what you plan to do.", "Planning a longer trip?"],
+["Manila", "Philippines", "Before your trip to Manila, what should you do if your vaccine dates are unclear?", "Ask your healthcare provider", "Guess the dates", "A healthcare provider can help you review missing vaccination information.", "Flying to Manila?"],
+["Perth", "Australia", "What should you keep with you when travelling to Perth to document previous vaccinations?", "A copy of your vaccination record", "A copy of your hotel booking", "Carry a copy of your official vaccination record when travelling.", "Your flight is booked."],
+["Sydney", "Australia", "When planning a holiday in Sydney, what should you check alongside your flight dates?", "Current travel health advice", "The colour of the aircraft", "Review current health advice and plan your pre-travel appointment early.", "Planning a holiday?"],
+["Medina", "Saudi Arabia", "Who can review your vaccination history?", "A clinician", "A travel agent", "Ask about your travel plans\nand vaccination history.", "Planning a visit to Medina?"],
+["Mecca", "Saudi Arabia", "Who can review your vaccination history?", "A clinician", "A travel agent", "Ask about your travel plans\nand vaccination history.", "Ready for Hajj or Umrah?"]
+];
+const root=document.querySelector('#app'), args=new URLSearchParams(location.search);
+const slug=c=>c[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll(' ','-');
+const num=i=>String(i+1).padStart(2,'0');
+const logo=`<div class="logo"><svg viewBox="0 0 42 38" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+ <rect x="3" y="11" width="15" height="23" rx="3"/>
+ <path d="M9 30h3M22 11q5 5 0 10M26 7q9 9 0 18M30 3q13 13 0 26"/>
+</svg>TAP &amp; WIN</div>`;
+// Shared 64-unit grid for the website and the Illustrator artwork.
+const sights={
+ anchorage:'M4 53 22 23 29 34 41 13 60 53ZM18 53 29 34M33 27 40 24 43 29 47 25M22 13a6 6 0 1 1-12 0 6 6 0 1 1 12 0Z',
+ vancouver:'M5 44H59L52 53H12ZM10 44Q20 34 21 16L26 44M26 44Q36 32 37 11L42 44M42 44Q50 37 51 23L55 44M17 59H47',
+ 'los-angeles':'M5 55Q28 48 59 55M15 53Q21 39 20 23M20 23Q8 15 5 29Q13 24 20 23Q9 29 14 38Q16 29 20 23Q24 32 32 32Q31 24 20 23Q29 17 37 21Q32 10 20 23Q23 10 13 8Q19 15 20 23M27 46H59M31 46a12 12 0 0 1 24 0',
+ 'mexico-city':'M9 56H55M15 56V50H49V56M21 50V44H43V50M25 44 28 25H36L39 44M23 25H41M32 25V16M32 17Q18 17 14 7Q25 8 32 16Q39 8 50 7Q46 17 37 17M32 7v2',
+ 'new-york':'M5 56H59M9 56V34H21V22H26V14H38V22H43V34H55V56M21 34V56M43 34V56M32 14V5M28 29V47M36 29V47',
+ havana:'M5 55H59M9 55V38H55V55M6 38 32 26 58 38ZM20 31V22a12 12 0 0 1 24 0V31M20 22H44M32 10V5M18 38V55M27 38V55M37 38V55M46 38V55',
+ lima:'M5 56H59M8 56V26H19V56M6 26 13.5 13 21 26M13.5 13V7M45 56V26H56V56M43 26 50.5 13 58 26M50.5 13V7M19 36Q28 34 32 25Q36 34 45 36M26 56V47a6 6 0 0 1 12 0V56M13 33V37M51 33V37',
+ santiago:'M4 36 17 19 24 27 37 9 60 36M30 19 36 17 40 21 44 17M5 55H59M10 55V39H20V55M26 55 29 30 35 26 39 55M45 55V43H55V55',
+ 'sao-paulo':'M5 55H59M10 55V12H54V55M16 55V18H48V55M6 25H58V44H6ZM16 31H48M24 31V44M32 31V44M40 31V44',
+ 'buenos-aires':'M5 56H59M23 56 28 17 32 6 36 17 41 56M28 17H36M32 24V46M9 56V39H17V56M47 56V34H55V56',
+ paris:'M7 58H57M11 58Q28 39 29 12H35Q36 39 53 58M32 12V5M24 29H40M19 42H45M21 58Q32 40 43 58',
+ dakar:'M6 56H58M18 56 24 24H40L46 56M21 24V14H43V24ZM18 14 32 6 46 14M32 14V24M22 33H42M20 43H44M32 49V56M6 14 15 17M6 25 15 22M58 14 49 17M58 25 49 22',
+ lagos:'M5 46H59M29 46 30 9H34L35 46M30 15 5 46M29 27 17 46M34 15 59 46M35 27 47 46M14 46V51M50 46V51M6 56q6-4 13 0t13 0 13 0 13 0',
+ 'cape-town':'M4 44 12 26 18 33 24 14H41L49 31 54 26 60 44ZM17 44 27 23H38M35 30 31 44M9 52q6-4 12 0t12 0 12 0 12 0',
+ nairobi:'M6 56H58M21 56V24H43V56M17 24 12 16H52L47 24ZM20 16 28 9H36L44 16M32 9V5M28 31V49M36 31V49M8 56V39H21M56 56V34L43 43',
+ cairo:'M4 51 24 16 44 51ZM24 16 29 51M34 33 42 21 60 51H44M42 21 48 51M53 13a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM7 57H57',
+ istanbul:'M5 56H59M8 56V22L11 10 14 22V56M50 56V22L53 10 56 22V56M6 26H16M48 26H58M14 37H50M18 37Q18 23 32 19Q46 23 46 37M32 19V12M26 56V48a6 6 0 0 1 12 0V56',
+ dubai:'M5 57H59M19 57V43H23V31H27V17H34V26H38V39H43V57M31 17V5M31 35V51M8 57V38L15 32V57M56 57V36L48 30V57',
+ delhi:'M6 55H58M12 55V24H52V55M8 24V16H56V24ZM16 16V9H48V16M23 55V43a9 9 0 0 1 18 0V55M12 32H20M44 32H52M9 48H23M41 48H55',
+ bangkok:'M5 56H59M10 56V50H54V56M15 50V38H49V50M5 34Q23 33 32 16Q41 33 59 34L52 38H12ZM13 24Q25 22 32 9Q39 22 51 24M32 9V5M26 50V43H38V50',
+ singapore:'M4 16H60Q57 24 50 24H14Q7 24 4 16ZM15 16 19 10H34L39 16M9 54 12 24H19L22 54M26 54 29 24H36L39 54M43 54 46 24H53L56 54M5 54H59',
+ tokyo:'M10 57H54M14 57Q26 39 29 18H35Q38 39 50 57M32 18V5M25 24H39M20 40H44M23 57Q32 44 41 57M28 35 36 27M36 35 28 27M56 15a6 6 0 1 1-12 0 6 6 0 1 1 12 0Z',
+ manila:'M5 56H59M9 56V25H21V56M6 25 15 12 24 25ZM15 12V6M13 33H17M13 40H17M21 34 39 22 58 34H21M39 22V12M35 16H43M55 34V56M32 56V47a6 6 0 0 1 12 0V56',
+ perth:'M5 56H59M20 56 32 6 44 56M32 26V56M10 56Q7 37 21 25L16 56M54 56Q57 37 43 25L48 56M22 46H42M25 36H39',
+ sydney:'M5 49H59L55 56H9ZM14 49Q11 39 5 32Q15 30 22 37M23 49Q22 28 12 16Q30 19 34 34M30 49Q34 23 51 13Q45 25 45 39M39 49Q47 34 60 34Q54 40 53 49',
+ medina:'M29 12Q29 6 32 6Q35 6 35 12V27L58 39V44L35 37V50L43 55V59L32 56 21 59V55L29 50V37L6 44V39L29 27Z',
+ mecca:'M8 18 34 8 56 18V49L30 59 8 49ZM8 18 30 28 56 18M30 28V59M8 25 30 35 56 25M38 56V40L47 37V52',
+ question:'M57 32a25 25 0 1 1-50 0 25 25 0 1 1 50 0ZM23 25C23 13 41 14 41 24Q41 28 36 31Q32 34 32 38M32 45v.5',
+ heart:'M32 56Q5 39 5 24C5 10 21 8 32 19C43 8 59 10 59 24Q59 39 32 56Z'
+};
+function symbol(key){
+ return '<svg class="sight" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+sights[key]+'"/></svg>';
+}
+const icon=c=>symbol(slug(c));
+const footer='<footer><strong>MenQuadfi</strong> Employee Awareness Day</footer>';
+function gallery(){
+ root.innerHTML='<header>'+logo+'<span class="number">27 destinations</span></header><h1>'+(args.has('city')?'City not found':'Choose a city')+'</h1><p>Tap an NFC sticker on the map or choose a destination here.</p><div class="grid">'+cities.map((c,i)=>'<a href="?city='+slug(c)+'"><small>'+num(i)+'</small>'+icon(c)+c[0]+'</a>').join('')+'</div><a class="link" style="display:inline-block;margin-top:24px" href="?setup">Prepare NFC stickers →</a>'+footer;
+}
+function play(i){
+ const [city,,question,correct,other,detail,intro]=cities[i];
+ const key=slug(cities[i]);
+ document.title=city+' · Tap & Win';
+ root.className='trip';
+ root.innerHTML='<header>'+logo+'</header><main aria-live="polite"></main>';
+ const main=root.querySelector('main');
+ function screen(art,title,copy,buttons){
+  main.innerHTML=symbol(art)+'<div class="message"><h1></h1><p></p></div><div class="buttons"></div>';
+  main.querySelector('h1').textContent=title;
+  main.querySelector('p').textContent=copy;
+  main.querySelector('.message').classList.toggle('long',title.length>21||copy.length>62);
+  for(const [label,action] of buttons){
+   const b=document.createElement('button');
+   b.textContent=label;b.onclick=action;main.querySelector('.buttons').append(b);
+  }
+ }
+ function ask(){
+  const options=[[correct,()=>answer(true)],[other,()=>answer(false)]];
+  if((i%3===0||i%5===1)&&correct!=='A clinician')options.reverse();
+  screen('question','Before you go',question,options);
+ }
+ function answer(ok){
+  const title=correct==='A clinician'?'A clinician can help':correct;
+  screen('heart',title,detail,[['Continue',finish]]);
+  main.querySelector('h1').setAttribute('aria-label',(ok?'Correct. ':'The correct answer is ')+title);
+ }
+ function finish(){
+  screen(key,'Are you protected?','Protect Your Precious Moments,\nGet Vaccinated Today',[['Ask the medical team',team]]);
+ }
+ function team(){
+  const dialog=document.createElement('dialog');
+  dialog.setAttribute('aria-label','Ask the medical team');
+  dialog.innerHTML='<p></p><form method="dialog" class="buttons"><button>Close</button></form>';
+  dialog.querySelector('p').textContent='Show this question to the event medical team.\n\n“Can we review my vaccination history and travel plans for '+city+'?”';
+  dialog.onclose=()=>dialog.remove();root.append(dialog);dialog.showModal();
+ }
+ screen(key,city,intro+'\nAre you protected?',[['Play',ask]]);
+}
+function setup(){
+ const sample="https://your-username.github.io/tap-and-win/";
+ const here=new URL(location.href);here.search='';here.hash='';
+ root.innerHTML=`<header>${logo}<a href="?" class="link">Preview cities</a></header><h1>NFC stickers</h1><p>Use one URL record per NTAG213. Set the published page address before writing.</p>
+ <div class="panel">
+ <label>GitHub Pages address<input id="base" type="url" spellcheck="false"></label>
+ <label>Map point<select id="point">${cities.map((c,i)=>'<option value="'+i+'">'+num(i)+' · '+c[0]+'</option>').join('')}</select></label>
+ <output></output><div class="tools"><button id="copy">Copy URL</button><button id="csv">Download all 27</button><a id="local" target="_blank" rel="noopener">Test locally ↗</a></div>
+ <small id="note"></small>
+ <div class="tools"><button class="bright" id="write">Write sticker</button><button id="verify">Verify sticker</button><button id="cancel" style="display:none">Cancel</button></div>
+ <p id="status" role="status"></p><small>On Chrome for Android with NFC enabled, select Write sticker and hold a blank tag near the phone. Lift it, then select Verify sticker and scan it again. With another writer, paste the link as a URL / URI record. Check the link on a separate phone.</small></div>`;
+ const $=id=>document.getElementById(id),base=$('base'),point=$('point'),status=$('status'),out=root.querySelector('output');
+ base.value=here.protocol==='https:'?here.href:sample;
+ let links=[],controller;
+ const bytes=s=>new TextEncoder().encode(s).length;
+ function refresh(){
+ let live=false;status.textContent='';links=[];
+ $('local').href='?city='+slug(cities[point.value]);
+ try{
+ const u=new URL(base.value.trim());
+ if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error();
+ if(!u.pathname.endsWith('/')&&!/\.html?$/i.test(u.pathname))u.pathname+='/';
+ links=cities.map(c=>u.href+'?city='+slug(c));
+ live=!['your-username.github.io','localhost','127.0.0.1','[::1]'].includes(u.hostname);
+ }catch{}
+ const link=links[point.value], fits=link&&bytes(link)+8<=144;
+ out.textContent=link||'Enter the HTTPS page address without a query or fragment.';
+ $('note').textContent=!link?'':!fits?'Link too long for the conservative NTAG213 limit. Use a shorter address.':!live?'Sample only. Replace the address before programming stickers.':!window.NDEFReader?'Web NFC unavailable here. Copy this URL into your NFC writer.':'Ready for a blank sticker.';
+ $('copy').disabled=!link;$('csv').disabled=!links.length||links.some(s=>bytes(s)+8>144);
+ $('verify').disabled=$('write').disabled=!live||!fits||!window.NDEFReader;
+ }
+ base.oninput=point.onchange=refresh;refresh();
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);status.textContent='URL copied.'}catch{window.getSelection().selectAllChildren(out);status.textContent='Copy the selected URL.'}};
+ $('csv').onclick=()=>{
+ const csv=['Sticker,City,URL',...cities.map((c,i)=>[num(i),c[0],links[i]].join(','))].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='tap-and-win-27.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ };
+ $('cancel').onclick=()=>controller?.abort();
+ async function nfc(write){
+ const url=out.textContent;controller=new AbortController();const signal=controller.signal;
+ const timeout=setTimeout(()=>controller.abort(),30000);
+ base.disabled=point.disabled=$('write').disabled=$('verify').disabled=true;$('cancel').style.display='';
+ status.textContent='Hold the '+cities[point.value][0]+' sticker next to the phone…';
+ let result;
+ try{
+ const device=new NDEFReader();
+ if(write){
+ await device.write({records:[{recordType:'url',data:url}]},{signal,overwrite:false});
+ result='Written. Lift the sticker, then verify it.';
+ }else{
+ const record=await new Promise((resolve,reject)=>{
+ signal.onabort=()=>reject(Error());
+ device.onreading=e=>resolve(e.message.records.length===1?e.message.records[0]:null);
+ device.onreadingerror=()=>reject(Error('Could not read the sticker.'));
+ device.scan({signal}).catch(reject);
+ });
+ result=record?.recordType==='url'&&new TextDecoder().decode(record.data)===url?'Verified · '+cities[point.value][0]:'Mismatch. Check the selected city and the sticker.';
+ }
+ }catch(e){result=signal.aborted?'Cancelled or timed out.':(e.message||'NFC unavailable. Check permissions and try a blank sticker.')}
+ finally{clearTimeout(timeout);controller.abort();base.disabled=point.disabled=false;$('cancel').style.display='none';refresh();status.textContent=result}
+ }
+ $('write').onclick=()=>nfc(true);$('verify').onclick=()=>nfc(false);
+}
+const index=cities.findIndex(c=>slug(c)===args.get('city')?.toLowerCase());
+if(args.has('setup'))setup();else if(index>=0)play(index);else gallery();
+</script></body></html>
+

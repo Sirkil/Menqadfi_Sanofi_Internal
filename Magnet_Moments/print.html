@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Magnet Moments · Two board kits</title>
+<style>
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{margin:0;font:15px Arial;color:#081f53}section{width:210mm;height:296mm;padding:12mm;break-after:page;margin:auto}section:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center}h1{margin:0;font-size:23px}
+main{display:grid;grid-template-columns:repeat(2,90mm);gap:6mm;margin:10mm 0}
+article{display:flex;background:#081f53;color:white;border-radius:4mm;height:66mm;align-items:center;text-align:center;padding:4mm;justify-content:space-between}
+div{font-size:6.2mm;font-weight:bold;width:43mm;line-height:1.12;text-wrap:balance}
+div svg{display:block;width:19mm;color:#72efff;margin:0 auto 2mm}b{font-size:24mm}
+.tag{width:38mm;height:38mm}footer{color:#355179;font-size:12px}p{margin:5mm 0;line-height:1.45}
+</style></head><body>
+<script src="game.js"></script><script src="markers.js"></script><script src="icons.js"></script>
+<script>
+const coded=new URLSearchParams(location.search).has('codes');
+if(!coded)document.head.insertAdjacentHTML('beforeend','<style>article{justify-content:center}article div{width:100%;font-size:9mm}article svg{width:32mm;stroke-width:5;margin-bottom:3mm}article b{font-size:47mm;line-height:1}</style>');
+function marker(id){
+ return '<svg class="tag" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect width="8" height="8" fill="white"/>'+[...markers[id]].map((v,k)=>v==='0'?'<rect x="'+(1+k%6)+'" y="'+(1+Math.floor(k/6))+'" width="1" height="1"/>':'').join('')+'</svg>';
+}
+for(let p=0;p<4;p++){
+ let offset=p%2*6;
+ const info=coded?'Keep the white borders around the codes. Use marker mode.':'Use shape detection on a white board. Keep the magnets upright and leave a gap between them.';
+ document.body.insertAdjacentHTML('beforeend','<section><header><h1>Magnet Moments</h1><strong>Player '+(1+Math.floor(p/2))+' &nbsp; / &nbsp; Sheet '+(1+p%2)+' of 2</strong></header><p>Print at actual size on matte stock. Cut around the navy shapes. '+info+'</p><main>'+tiles.slice(offset,offset+6).map(([label,symbol],j)=>'<article><div>'+(symbol?icon(symbol)+label:'<b>'+label+'</b>')+'</div>'+(coded?marker(j+offset):'')+'</article>').join('')+'</main><footer><span>MenQuadfi &nbsp; / &nbsp; Employee Awareness Day</span><span>90 × 66 mm per tile</span></footer></section>');
+}
+</script></body></html>

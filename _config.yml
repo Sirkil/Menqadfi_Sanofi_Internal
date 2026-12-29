@@ -1,0 +1,6 @@
+exclude:
+  - qa
+  - Figma
+  - tmp
+  - Event setup.md
+  - Tap and Win - 27 Icons.ai
